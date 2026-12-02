@@ -205,7 +205,7 @@ end
 for _,frame in ipairs(frames) do if frame.events.ADDON_LOADED then eventFrame=frame;break end end
 assert(eventFrame)
 eventFrame.scripts.OnEvent(eventFrame,"ADDON_LOADED","MusicSCAN")
-assert(ns.VERSION=="0.8.0 BETA1 HOTFIX1" and #ns.Catalog==5493 and not ns.State.playing)
+assert(ns.VERSION=="0.8.0 BETA1 HOTFIX2" and #ns.Catalog==5493 and not ns.State.playing)
 assert(ns.DB.selectedTrack=="bfa-boralus-intro" and ns.DB.window.width==640 and ns.DB.minimap.angle==42)
 assert(ns.DB.favorites[999999999] and #ns.GetFavoriteTracks("")==2)
 assert(ns.UI.sourceRows and #ns.UI.sourceRows==20)
@@ -316,3 +316,8 @@ assert(#messages==quietCount and ns.DB.debugMode==false)
 assert(ns.Play());ns.Stop();assert(#messages==quietCount)
 ns.HandleCommand("help");assert(#messages>quietCount)
 io.write("PASS: quiet default, silent events/errors, opt-in persistent debug and explicit status/help.\n")
+
+local toc=assert(io.open("MusicSCAN/MusicSCAN.toc","r")):read("*a")
+assert(toc:find("## Interface: 120107",1,true))
+assert(toc:find("Database.lua%s+Themes.lua%s+MusicSCAN.lua%s+Playback.lua%s+UI.lua"))
+io.write("PASS: 12.1.7 interface and module load-order contract.\n")

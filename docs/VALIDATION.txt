@@ -1,6 +1,7 @@
-HOTFIX 1, 2026-11-14: BackgroundAuto2 promotion.
-Owner confirmed Forever tab-out fix and Stop restores prior background audio setting.
-Quiet debug mode tested with mocks, not separately confirmed natively by owner.
-Retail shares tested implementation; no separate native Retail tab-out confirmation.
-Lua5.1/5.4 suites and applicable catalog/theme/package checks run before publishing.
-Underlying catalog and themes unchanged; all155Forever aliases retained.
+Retail12.1.7 compatibility audit,2026-12-02.
+Installed version12.1.7.71240; UI mirror commitb742986394310dcfa430a38362b9a36bd3b30d4e.
+Sound: C_Sound.IsPlaying(number)->bool and SOUNDKIT_FINISHED(soundHandle) unchanged.
+CVar: GetCVar/GetCVarBool/SetCVar remain available.
+Only runtime changes: interface metadata and displayed addon version.
+Catalog, theme membership, UI and playback engine unchanged from publishedHOTFIX1.
+No native12.1.7 listening/travel test performed. Master-volume limitation remains.

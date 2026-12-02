@@ -1,7 +1,7 @@
 -- Core: initialization, catalog access, playback, preferences and slash commands.
 local addonName, ns = ...
 
-ns.VERSION = "0.8.0 BETA1 HOTFIX1"
+ns.VERSION = "0.8.0 BETA1 HOTFIX2"
 ns.AUTHOR = "SCAN | Kilobytes Development"
 ns.WEBSITE = "www.kilobytes.dev"
 ns.ICON = "Interface\\Icons\\inv_holiday_brewfestbuff_01"

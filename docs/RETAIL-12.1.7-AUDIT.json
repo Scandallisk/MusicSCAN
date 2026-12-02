@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "client": "12.1.7.71240",
+  "interface": 120107,
+  "uiSourceCommit": "b742986394310dcfa430a38362b9a36bd3b30d4e",
+  "evidence": [
+    "Installed Wow.exe ProductVersion",
+    "Installed .build.info wow product",
+    "UI mirror live commit message12.1.7(71240)",
+    "Sound/CVar generated API definitions"
+  ],
+  "scope": "Compatibility metadata/API audit and mocked checks; native listening pending",
+  "preservedHashes": {
+    "Database.lua": "5125e42fa92b622294af4541c48ed9dd97b2e5729f94833a5c4601124220991e",
+    "Themes.lua": "9b1368010cc9d54243112e52771a0a2398450ca72064b21e5aef410de04caa85",
+    "Playback.lua": "0d5a00a04df2199d4aeac0b347f3e2ac4836d357b9c725c5c3546e0b3d90f65a",
+    "UI.lua": "e06cb538488c7d4d27cbb2ca1ea259889a3f33c5fb2067465382c09cd85fc25c"
+  }
+}

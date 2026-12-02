@@ -1,85 +1,73 @@
-# MusicSCAN Retail 0.8.0 BETA1 — HOTFIX 1
+# MusicSCAN Retail 0.8.0 BETA1 HOTFIX2 — 12.1.7 compatibility
 
-**Tab out without the track skipping. Keep chat quiet by default.**
+Target: **World of Warcraft Retail 12.1.7.71240**, interface **120107**.
 
-Version **0.8.0 BETA1 HOTFIX1** · Target **Retail 12.1.5.70783 / interface 120105**
+## Changes
 
-## Fixed
+- Update the addon interface declaration from120105 (12.1.5) to120107 (12.1.7).
+- Audit sound-handle and CVar API signatures against the Blizzard UI source mirror
+  at commit b742986394310dcfa430a38362b9a36bd3b30d4e, labeled12.1.7(71240).
+- Retain the existing playback engine, all5,493 catalog entries and themed views.
+  No new-patch music coverage or future12.2 support is claimed by this update.
 
-- Background audio suppression could look like a completed track and cause false
-  automatic Next or Repeat requests when tabbing out. Play now temporarily enables
-  **Sound in Background** automatically; no menu change is required to use MusicSCAN.
-- The previous background-audio preference is retained across the queue and restored
-  on Stop, failure, loading suspension and logout/reload. Loading recovery reacquires it.
-- Routine playback, completion, loading, initialization and diagnostic/error chat logs
-  are now behind **debug mode, OFF by default**. Internal diagnostic history stays bounded.
-- A rapid-restart safety cutoff stops repeated interruptions instead of flooding chat
-  or endlessly restarting tracks. Two automatic starts within two seconds stop safely;
-  this can also stop unusually short consecutive tracks. No guessed song durations.
+## Existing features and hotfixes retained
 
-## Audio settings and debug controls
+Split-screen library; Cities, Forests, Taverns, PvP, Dungeons and Raids; Favorites;
+automatic Next and Repeat. Play captures your ordered library/search queue.
+Browsing and Favorite edits leave that queue unchanged. Next advances and wraps
+even with Repeat ON. Login/reload remain idle; loading recovery restarts the active track.
 
-Selected music continues to follow **Master Volume**. MusicSCAN temporarily sets
-**Music Volume** to zero to suppress normal zone music, and restores its previous
-value on Stop. Enabling background audio also allows other enabled game sounds
-while tabbed out. Explicit Music-slider changes are respected on Stop. Turning
-Sound in Background OFF during playback stops the queue and leaves that preference OFF.
+Play temporarily enables **Sound in Background** to avoid false Next/Repeat when
+tabbing out. Stop, failure, loading suspension and logout/reload restore the previous
+preference. Other enabled game sounds can also play while tabbed out. Turning
+background audio OFF during playback stops the queue and respects that change.
 
-Use **/msc restore** to stop and retry pending audio-setting restoration. Saved
-restoration markers support reload cleanup. If a hard crash prevents cleanup,
-check both Music Volume and Sound in Background manually in WoW Audio settings.
+Chat diagnostics remain **OFF by default**. Use **/msc debug on**, **/msc debug off**,
+or **/msc debug**; explicit **/msc status** and **/msc help** work while debug is OFF.
+The rapid-restart cutoff remains and may stop unusually short consecutive tracks.
 
-- **/msc debug on** — enable chat diagnostic logs.
-- **/msc debug off** — disable them (default).
-- **/msc debug** — report the current logging setting.
-- **/msc status** and **/msc help** — display requested information even with debug OFF.
+## Audio limitation — please read
 
-The debug preference persists across reloads. Errors are also quiet while debug is
-OFF; use status or temporarily enable debug when reporting a playback problem.
+Selected music still uses **Master Volume**, bypassing the Music Volume slider.
+MusicSCAN temporarily sets Music Volume to zero to suppress normal zone music,
+then restores its previous value on Stop. This compatibility release does not fix
+the separately reported volume-control limitation or include the failed experimental
+Music-channel build. Set Master Volume appropriately before playback.
 
-## Install / upgrade
+Use **/msc restore** to stop and retry pending audio-setting restoration. Following
+a hard crash, check both Music Volume and Sound in Background manually if cleanup
+could not run. Sound-handle termination cannot distinguish every interruption
+from a natural ending; failed files stop the queue instead of endlessly skipping.
 
-1. Stop MusicSCAN and fully exit the appropriate Warcraft client. Back up the addon.
-2. Download **MusicSCAN-0.8.0-BETA1-HOTFIX1.zip**, the installable asset from
-   [this GitHub release](https://github.com/Scandallisk/MusicSCAN/releases/tag/v0.8.0-beta.1-hotfix.1)
-   or the corresponding CurseForge beta once approved. Do not use GitHub's source archive.
-3. Replace **MusicSCAN/** under the client's **Interface/AddOns/** so MusicSCAN.toc
-   is directly inside it. Keep the folder name and preserve WTF/SavedVariables.
-4. Restart the client, open **/msc** and press Play. No background-audio menu setup
-   is required. Use **/msc reset** if you want the 760x560 default layout (minimum620x460).
+## Install
 
-This package is for **Retail**; use the separate package for the other edition.
-The footer version-label cleanup is reserved for a future major release.
+Download **MusicSCAN-0.8.0-BETA1-HOTFIX2.zip** from
+[GitHub Releases](https://github.com/Scandallisk/MusicSCAN/releases/tag/v0.8.0-beta.1-hotfix.2)
+or the CurseForge Beta file once approved. Fully exit Retail, back up your addon,
+and replace **MusicSCAN/** inside **_retail_/Interface/AddOns/**. MusicSCAN.toc must
+be directly inside that folder. Preserve WTF/SavedVariables. Restart Retail and
+open **/msc**. Use **/msc reset** for the default760x560 layout if desired.
 
-## Existing 0.8 features retained
+Use this Retail package only; Forever retains its separate release. No audio files
+are bundled/downloaded and no other addon is required.
 
-The split-screen library, six themed views (Cities, Forests, Taverns, PvP, Dungeons
-and Raids), Favorites, Next and Repeat remain. All **5493 catalog entries** are
-unchanged. Play captures the current ordered library/search queue; browsing and
-Favorite edits leave it unchanged. Next always advances and wraps, even with Repeat
-ON. Repeat ON repeats the active track; OFF advances. A selection outside the view
-plays alone. Loading recovery restarts the active track; login/reload never autoplay.
-Closing the window keeps playback running. No bundled audio, downloads or addon dependencies.
+## Verification and feedback
 
-## Validation and limits
+The installed Retail executable and launcher manifest report12.1.7.71240. Lua5.1/5.4
+mocked integration checks, theme regeneration and package validation cover catalog
+identities, queues, Next/Repeat, Favorites, background-audio ownership, restoration,
+loading, errors and quiet debug mode. No new12.1.7 in-game listening or travel test
+has been performed for this release. Older owner-confirmed Forever playback behavior
+is not an independent Retail12.1.7 listening result. Metadata-based theme associations
+and provisional catalog labels remain unchanged.
 
-The owner confirmed the automatic-background-audio local build resolved the reported
-tab-out behavior in Forever, and confirmed Stop restores the prior Sound in Background
-setting. The same implementation is included in Retail; this is not a separate native
-Retail tab-out confirmation. Quiet-mode changes passed mocked tests but have not been
-separately reported tested in-game by the owner.
+[Report issues](https://github.com/Scandallisk/MusicSCAN/issues) with the exact client
+build, track/FileDataID, reproduction steps and requested debug/status output.
+Do not attach account details or full SavedVariables files.
 
-Lua 5.1/5.4 checks cover background setting ownership, queue continuity, restoration,
-failed enable/start/restore, saved-marker reload cleanup, loading/logout, explicit
-player changes, quiet defaults and persistent debug mode. Existing catalog, Favorites,
-queue and transition checks pass. These are not exhaustive listening or travel tests.
-Other sound interruptions can still resemble completion. Filename/zone associations
-and additional Forever candidates retain their existing provisional status.
-
-[Report issues](https://github.com/Scandallisk/MusicSCAN/issues) with track title,
-FileDataID, client build, exact error and steps; include debug/status output when
-appropriate. Avoid account details or full SavedVariables files.
+Blizzard patch notes: https://worldofwarcraft.blizzard.com/en-us/news/24317868/midnight-echoes-of-the-worldcore-content-update-notes
+API audit source: https://github.com/Gethe/wow-ui-source/tree/b742986394310dcfa430a38362b9a36bd3b30d4e
 
 SCAN | Kilobytes Development · https://kilobytes.dev/musicscan/
 All Rights Reserved; personal installation/local modification per LICENSE.txt.
-Blizzard audio and third-party metadata retain their rights.
+Blizzard music and third-party metadata retain their rights.
